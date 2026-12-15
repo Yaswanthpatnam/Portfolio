@@ -22,6 +22,11 @@ const EXCLUDED_REPOS = [
 
 const normalizeSlug = (s) => (s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 
+// Local thumbnail overrides for GitHub auto-ingested repositories (keyed by normalized slug)
+const GITHUB_THUMBNAILS = {
+  docguide: "/projects/docguide.jpg",
+};
+
 export const Projects = () => {
   const [projectsList, setProjectsList] = useState(localProjects);
   const [activeTab, setActiveTab] = useState("personal");
@@ -88,7 +93,7 @@ export const Projects = () => {
             github: isFreelance ? "" : repo.html_url,
             live: repo.homepage || null,
             year: new Date(repo.updated_at || Date.now()).getFullYear(),
-            thumbnail: null,
+            thumbnail: GITHUB_THUMBNAILS[normalizeSlug(repo.name)] || null,
             isAutomated: true,
           };
         });
